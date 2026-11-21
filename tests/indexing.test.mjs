@@ -63,8 +63,8 @@ test("draft and cosmetic illustration changes do not trigger IndexNow", async ()
   assert.deepEqual(urls, [])
 })
 
-test("current repository exposes exactly 31 published indexable URLs", async () => {
+test("current repository exposes exactly 32 published indexable URLs", async () => {
   const urls = await allPublishedUrls()
-  assert.equal(urls.length, 31)
-  assert.equal(new Set(urls).size, 31)
+  assert.equal(urls.length, 32)
+  assert.equal(new Set(urls).size, 32)
 })

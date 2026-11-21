@@ -1,0 +1,247 @@
+---
+title: "Can You Trust the Numbers in Salon Software? Test Them Before You Sign."
+subtitle: "A convincing dashboard is not proof. Build three known salon transactions, trace every state, and make the totals explain themselves before you commit."
+description: "A salon-owner method for checking whether appointment states, deposits, payments, balances, refunds, commissions, and reports agree before choosing software."
+seoTitle: "How to Test Salon Software Reports Before You Sign"
+seoDescription: "Use a small known dataset to verify appointment states, deposits, payments, balances, refunds, commissions, and salon software reports before committing."
+date: "2026-11-21"
+tags: ["Salon Software", "Reporting", "Financial Controls", "CRM Evaluation"]
+draft: false
+---
+
+The dashboard looked convincing.
+
+Revenue was up. Payments were grouped neatly. Staff performance had its own chart. The totals were precise enough to feel settled.
+
+Then I tried to explain one number.
+
+I could not tell which appointments created it, whether a deposit had been counted when it was collected or when it was used, or whether a refund belonged to the sale date or the refund date. The total might have been right. I simply had no way to prove it from the demonstration data.
+
+This is a constructed owner investigation based on public documentation, not a record of a hands-on vendor account test or a real salon's results.
+
+The earlier [staff-adoption test](/blog/will-your-staff-use-new-salon-software) had answered whether ordinary people could perform the work. This was a different question. A receptionist could complete a checkout perfectly while the resulting appointment, payment, balance, commission and report still needed to be checked against one another.
+
+<KeyTakeaway>
+Before signing, create a few synthetic salon events whose expected results you can calculate in advance. Trace each event through the appointment, sale, payment, deposit or liability, refund, commission and report records. Define what every total includes and when it updates. A PASS requires every material fact to be traceable, recomputable and explained. A material dependency marked NOT TESTABLE remains an explicit condition; it cannot silently become a pass.
+</KeyTakeaway>
+
+## The total was the end of the story, not the evidence
+
+My first instinct was to ask for another report.
+
+That would have given me another total built from the same unknown records. I needed to reverse the direction of the check: start with business events I already understood, then see whether the system could reconstruct them.
+
+The principle was not specific to salon software. The U.S. Government Accountability Office's 2025 internal-control standards describe verification and reconciliation as transaction-level control activities, and distinguish completeness, accuracy and validity as separate information-processing objectives. The IRS similarly says computerized records should support and verify entries, reconcile with the books and identify the underlying source documents. Those are much broader obligations than a pre-contract test, but they exposed the weakness in my demo: I had seen the summary without controlling the facts underneath it. ([GAO Green Book](https://www.gao.gov/products/gao-25-107721), full report paras. 10.15–10.18; [IRS Publication 583](https://www.irs.gov/publications/p583), accessed November 21, 2026.)
+
+I did not need a month of transactions. I needed a closed set small enough to calculate by hand.
+
+## One completed visit turned into several different facts
+
+I had been treating “completed” as though it meant everything was finished.
+
+It did not.
+
+A salon visit can produce an appointment state, a sale, one or more payments, a redeemed deposit, a remaining balance, a tip, a commission consequence and, later, a refund. Those records are related, but they do not answer the same question.
+
+Current Fresha documentation provides one product-specific example of the distinction: it says a completed appointment has a linked sale, while that payment may still be unpaid or part-paid. Separate documentation describes unpaid and part-paid sales as leaving all or part of the balance outstanding. This does not prove that another product uses the same labels or that a real Fresha account behaves correctly. It shows why “the appointment says completed” is not enough evidence that the money is settled. ([Fresha appointment statuses](https://www.fresha.com/help-center/knowledge-base/calendar/600-update-appointment-statuses); [Fresha unpaid and part-paid sales](https://www.fresha.com/help-center/knowledge-base/sales/102325-unpaid-and-part-paid-sales), accessed November 21, 2026.)
+
+I wrote six separate questions:
+
+- Did the service happen?
+- What was sold after discounts?
+- What money had already been collected?
+- What money was collected now?
+- What balance remained?
+- What later correction changed the result?
+
+Only then did I know which record I was trying to verify.
+
+## I designed three transactions I could calculate without the software
+
+The candidate account needed a clean starting point: one synthetic client, one professional, one location, no unexplained opening balance, a stated time zone and a report timestamp recorded before the test.
+
+Then I wrote the expected facts before entering anything.
+
+The first constructed visit had a $120 service, a $30 deposit collected earlier, a $10 checkout discount and an $18 tip.
+
+That meant:
+
+- net service sale: **$110**;
+- deposit applied at checkout: **$30**;
+- remaining service amount collected at checkout: **$80**;
+- tip collected at checkout: **$18**;
+- new checkout payment: **$98**;
+- total value tendered across the deposit and checkout: **$128**, consisting of $110 for the service and $18 for the tip.
+
+The second constructed visit had a $90 service, a $50 payment and a $40 remaining balance. Its purpose was to test whether a completed service could remain visibly part-paid without the balance disappearing.
+
+The third was a settled $60 sale followed later by a $20 partial refund. Its purpose was to see whether the original payment, the refund, the client-facing status and the report period remained distinguishable.
+
+These were arithmetic fixtures, not observed salon transactions and not a test result from Fresha, Square, Visaxa or any other product. I would use synthetic names and payment methods in a vendor-approved environment, not real client or card data.
+
+<ArticleImage
+  src="/blog/can-you-trust-salon-software-reports/every-total-needs-a-trail.svg"
+  alt="Editorial desk illustration where a dashboard total is reconstructed from three known salon transaction papers covering a deposit and tip, a part-paid visit, and a later refund"
+  caption="A total becomes evidence only when the owner can move from the summary to the known transactions—and back again—without inventing the missing steps."
+  width="1200"
+  height="760"
+/>
+
+## I froze the expected answer before touching the candidate
+
+I nearly entered the transactions first and worked out what the software “should” show afterward.
+
+That would have let the display teach me the answer I was supposed to verify.
+
+Instead, the worksheet would come first. For each event I would record the starting state, expected appointment state, service value, discount, deposit movement, new payment, remaining balance, tip, refund and commission eligibility. I would also write which date should control each figure and which items must stay separate.
+
+The commission line forced another useful distinction. Suppose the salon's hypothetical policy paid 40% of eligible net service sales after discounts, excluding deposits and tips. The first visit would create $44 of expected commission: 40% of $110.
+
+That is not a recommended compensation policy. Real commission eligibility can depend on employment terms, local law, settlement, refunds, service attribution and the salon's written rules. The point was to supply a known rule before the system produced a number.
+
+This extended the earlier method for [pressure-testing vendor claims](/blog/how-to-pressure-test-salon-software-vendor-claims). Instead of asking only for documentation, I was defining an outcome that a buyer-controlled test could falsify.
+
+## I followed individual rows before looking at summaries
+
+In the planned test, I would enter each event once and open the smallest available records first.
+
+For the first visit, I wanted to see:
+
+- one appointment with the intended status;
+- one sale explaining the $120 service and $10 discount;
+- one earlier $30 deposit record and one $30 redemption or application;
+- one new $98 checkout payment explaining the $80 service balance and $18 tip;
+- one commission-eligible service amount under the stated policy;
+- no second appearance of the redeemed deposit as new money.
+
+The planned check would then move upward into the reports.
+
+Could I select the summary value and reach the detailed rows? Could I export the detail and recompute it? Could I begin with one transaction and find the summary that included it? The NIST glossary defines an audit trail as a chronological record sufficient to reconstruct the sequence from an event's beginning to its result. A pre-contract report test is not a security audit, but the direction mattered: I needed to trace forward from the event and backward from the report. ([NIST audit trail glossary](https://csrc.nist.gov/glossary/term/audit_trail), accessed November 21, 2026.)
+
+If the candidate provided only a dashboard total with no drill-down, export, transaction list or documented calculation, I could not call it wrong. I could call that material claim **not testable** with the evidence available.
+
+## Different totals were not automatically contradictory
+
+The $110 service sale, $98 checkout payment and $128 total tender were all correct in the first scenario.
+
+They answered different questions.
+
+The service sale excluded the tip. The checkout payment excluded the deposit collected earlier. The total tender combined money received at two moments. A deposit redemption moved a prior liability into the checkout without creating another $30 of cash.
+
+Official Fresha report documentation illustrates why report definitions matter. Its Finance Summary separates sales, payments, liabilities, deposit redemptions, tips, refunds and payments for earlier-period sales. Its Payments Summary says the date range follows payment processing rather than service date and excludes specified liability activity to prevent double counting. Those are current Fresha definitions, not universal accounting rules and not proof that any account ties out. ([Fresha Finance Summary](https://www.fresha.com/help-center/knowledge-base/reports/335-finance-summary-article-1); [Fresha Payments Summary](https://www.fresha.com/help-center/knowledge-base/reports/345-payments-summary-article-1), accessed November 21, 2026.)
+
+Before comparing two values, I now wrote a small metric contract for each one:
+
+- What business question does it answer?
+- Is each row an appointment, sale, payment, item, client or staff member?
+- Which state qualifies?
+- Which date and time zone control inclusion?
+- Are deposits, tips, discounts, taxes and refunds included or separate?
+- Which location, staff and payment-method filters are active?
+- When does the report refresh?
+
+The report did not need to match a different report. It needed to match its own declared definition and the detail rows that satisfied it.
+
+## The part-paid visit tested whether states stayed separate
+
+The $90 visit with $50 collected looked simple until I asked what “complete” meant.
+
+The service could be complete while the client still owed $40. The sale could exist while the payment remained partial. A daily sales report could include the service under one date while a later payment report included the remaining $40 on another date.
+
+A candidate would pass this scenario only if all three facts remained visible without one being converted into another:
+
+- the appointment outcome;
+- the $90 sale;
+- the $50 payment and $40 outstanding balance.
+
+If the system deliberately prevented part-paid completion, that was not automatically a defect. It was a capability and workflow decision to compare with the salon's requirements. If it supported the state but the balance vanished from every accessible detail surface, the evidence was weaker.
+
+The same discipline applied to staff compensation. A report titled “commission” was not enough. I needed the candidate to explain whether eligibility followed service completion, sale creation, payment settlement, refund status or another rule—and whether the salon could represent its actual policy.
+
+Fresha's current report glossary, for example, distinguishes commission activity as a list of sales with commissions payable from summary views of team earnings. That documents one product's report taxonomy; it does not decide which compensation policy a salon should use. ([Fresha Reports & Insights glossary](https://www.fresha.com/help-center/knowledge-base/reports/270-reports-and-insights-glossary), accessed November 21, 2026.)
+
+## The refund tested time as well as arithmetic
+
+For the $60 sale and later $20 refund, the final retained amount was $40.
+
+But I did not expect every report period to rewrite itself in the same way.
+
+One report might show the original sale on the sale date and the refund on the refund date. Another might show a net amount for a selected period. A processor record might show a pending refund before the client receives it. A commission report might reverse or defer earnings according to the salon's policy.
+
+Square's current US documentation distinguishes full, partial, itemized and custom-amount refunds and describes different reporting consequences for some types. That is useful evidence for the need to test refund granularity; it is not evidence that Square or any other vendor mishandled a real transaction. ([Square refunds](https://squareup.com/help/us/en/article/6116-process-refunds), accessed November 21, 2026.)
+
+I therefore checked the refund in four directions:
+
+1. Could I find the original transaction?
+2. Could I find the $20 correction and its status?
+3. Could the relevant reports explain which date and amount they used?
+4. Could I identify any downstream balance or commission adjustment?
+
+The correct answer did not have to be one number everywhere. It had to be a coherent sequence.
+
+## A corrected total still needed a history
+
+At first, I thought reaching the right final number was enough.
+
+Then I imagined a receptionist correcting the wrong discount, staff attribution or payment method after closeout. If the old record simply disappeared, I could not tell whether the final number came from a correction, a duplicate reversal or a replacement transaction.
+
+So the synthetic test plan needed one deliberate correction.
+
+I would record the original state, who was allowed to change it, the time of the change and the expected downstream effect. Then I would look for whatever evidence the candidate claimed to preserve: an audit entry, linked reversal, revision history, replacement receipt or correction note.
+
+Not every candidate had to expose the same mechanism. The acceptance question was narrower: could an owner reconstruct a material correction well enough to explain the final appointment, client balance, payment and report result?
+
+A beautiful corrected dashboard without a traceable route remained weak evidence.
+
+## The decision sheet stopped “probably right” from becoming a pass
+
+I ended with four result labels.
+
+**PASS** meant every material expected fact appeared in the correct detail record, the declared report calculation tied to those records, and the correction remained explainable.
+
+**EXPLAINED DIFFERENCE** meant two values differed for a documented reason such as state, timing, scope, exclusion or grain.
+
+**UNRESOLVED DIFFERENCE** meant a material value still failed to tie after checking definitions, filters, refresh timing, input and configuration.
+
+**NOT TESTABLE** meant the candidate environment did not expose the required record, report, permission, settlement behavior or correction history. If that dependency was material, the candidate could not receive an unconditional pass.
+
+The purchasing consequence depended on the risk:
+
+- proceed when material facts were traceable and the remaining differences were explained;
+- retest after a bounded filter, configuration or refresh issue;
+- carry an unavailable production-only dependency as an explicit contract and go-live acceptance condition;
+- reject when a required state could not be represented or a material difference remained unresolved after a fair retest.
+
+That decision method also changed how I read [the software's next-threshold cost](/blog/what-will-salon-software-cost-as-your-salon-grows). If the salon needed manual reconciliation, separate exports or manager intervention to make ordinary reports trustworthy, that burden belonged in the economic model rather than disappearing behind the subscription price.
+
+## This was a consistency test, not an accounting audit
+
+The three scenarios could reveal whether the candidate represented known events coherently.
+
+They could not certify the salon's books, tax treatment, payroll, legal compliance, processor settlement, production permissions, data migration, integrations or long-term reliability. A trial could omit the final plan, hardware, bank timing or audit history. A pass meant the bounded evidence agreed under the declared conditions.
+
+The question worth copying into an AI tool or vendor meeting became:
+
+<ResearchQuestion id="a21-prove-report-before-dashboard">How can I create a small test dataset to verify that salon software appointments, deposits, payments, client balances, refunds, commissions, and reports all reconcile before I sign a contract?</ResearchQuestion>
+
+I now knew how to test the normal states.
+
+The unresolved risk was what happened when the sequence broke: a payment stayed pending, a correction collided with another action, an integration failed, or the system went offline.
+
+That left the next decision:
+
+> Can the candidate demonstrate the failure cases, preserve the evidence and recover without creating a second version of the truth?
+
+## Sources and limitations
+
+- U.S. Government Accountability Office, [Standards for Internal Control in the Federal Government: 2025 Revision](https://www.gao.gov/products/gao-25-107721), published May 15, 2025; effective fiscal year 2026; accessed November 21, 2026.
+- U.S. Internal Revenue Service, [Publication 583: Starting a Business and Keeping Records](https://www.irs.gov/publications/p583), revised December 2024; accessed November 21, 2026.
+- National Institute of Standards and Technology, [Audit trail — CSRC Glossary](https://csrc.nist.gov/glossary/term/audit_trail), accessed November 21, 2026.
+- Fresha Help Center, [Update appointment statuses](https://www.fresha.com/help-center/knowledge-base/calendar/600-update-appointment-statuses), accessed November 21, 2026.
+- Fresha Help Center, [Unpaid and part-paid sales](https://www.fresha.com/help-center/knowledge-base/sales/102325-unpaid-and-part-paid-sales), accessed November 21, 2026.
+- Fresha Help Center, [Finance summary report](https://www.fresha.com/help-center/knowledge-base/reports/335-finance-summary-article-1), accessed November 21, 2026.
+- Fresha Help Center, [Payments summary report](https://www.fresha.com/help-center/knowledge-base/reports/345-payments-summary-article-1), accessed November 21, 2026.
+- Fresha Help Center, [Reports & Insights glossary](https://www.fresha.com/help-center/knowledge-base/reports/270-reports-and-insights-glossary), accessed November 21, 2026.
+- Square Support Center — United States, [Manage customer refunds](https://squareup.com/help/us/en/article/6116-process-refunds), accessed November 21, 2026.
+
+The government sources support general recordkeeping, verification, reconciliation and audit-trail principles; they do not establish a salon-software certification method. Vendor documentation supports only the current documented behavior in the cited product and region. It does not prove that a real account passes. All salon records, policies, amounts and calculations in this article are synthetic. No vendor account, real salon, processor record or VisaxaCRM capability was tested.
