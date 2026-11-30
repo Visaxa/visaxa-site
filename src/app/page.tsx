@@ -2,13 +2,13 @@ import Link from "next/link"
 import {
   CalendarDays,
   ChevronRight,
-  ClipboardList,
   CreditCard,
   SearchCheck,
   UsersRound,
 } from "lucide-react"
 
 import { Container } from "@/components/site/Container"
+import { ProductWorkflowPreview } from "@/components/site/ProductWorkflowPreview"
 import { Reveal } from "@/components/site/Reveal"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -38,53 +38,41 @@ const dailyPath = [
 export default function HomePage() {
   return (
     <div className="overflow-hidden">
-      <Container className="py-16 sm:py-24">
-        <section className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+      <div className="bg-[#f5f3eb] text-[#17201c]">
+        <Container className="max-w-7xl py-10 sm:py-14 lg:py-16">
+          <section className="grid gap-9 min-[1101px]:grid-cols-[minmax(0,0.82fr)_minmax(560px,1.18fr)] min-[1101px]:items-center min-[1101px]:gap-14">
           <Reveal>
-            <div className="max-w-3xl space-y-6">
-              <Badge variant="secondary">Built for beauty-salon operations</Badge>
-              <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-6xl">
-                Salon software for the work between booking and closing the day.
+            <div className="max-w-3xl space-y-5">
+              <Badge className="border-0 bg-transparent px-0 text-[10px] font-bold tracking-[0.16em] text-[#315949] shadow-none" variant="secondary">SALON MANAGEMENT SOFTWARE</Badge>
+              <h1 className="max-w-[760px] text-balance font-serif text-[2.55rem] font-normal leading-[1.01] tracking-[-0.045em] sm:text-[4rem] min-[1101px]:text-[4.6rem]">
+                Run your salon. <span className="text-[#315949]">Keep every step connected.</span>
               </h1>
-              <p className="max-w-2xl text-pretty text-lg leading-8 text-muted-foreground">
-                Visaxa connects the calendar, client record, visit, and checkout
-                so a salon can follow one operational story instead of repairing
-                gaps between separate screens.
+              <p className="max-w-2xl text-pretty text-base leading-7 text-[#626b66] sm:text-lg sm:leading-8">
+                From appointments and client records to visits and checkout,
+                Visaxa keeps your salon&apos;s daily work connected.
               </p>
               <div className="flex flex-col gap-3 sm:flex-row">
-                <Button asChild size="lg">
+                <Button asChild size="lg" className="h-12 rounded-full bg-[#17201c] px-6 text-white hover:bg-[#315949]">
                   <Link href="/contact" data-analytics-event="product_cta_click" data-analytics-id="home-hero-walkthrough" data-analytics-category="product_cta">
                     Request a walkthrough
                     <ChevronRight className="size-4" aria-hidden="true" />
                   </Link>
                 </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link href="/features" data-analytics-id="home-hero-features" data-analytics-category="navigation">See how Visaxa works</Link>
+                <Button asChild size="lg" variant="link" className="h-12 justify-start px-1 text-[#17201c] underline underline-offset-4">
+                  <Link href="#daily-path" data-analytics-id="home-hero-daily-path" data-analytics-category="navigation">See the daily path</Link>
                 </Button>
               </div>
             </div>
           </Reveal>
 
           <Reveal delay={0.08}>
-            <Card className="bg-muted/20">
-              <CardHeader className="space-y-5 p-7 sm:p-9">
-                <div className="flex size-11 items-center justify-center rounded-xl border bg-background">
-                  <ClipboardList className="size-5 text-primary" aria-hidden="true" />
-                </div>
-                <div className="space-y-2">
-                  <CardTitle className="text-2xl">One working day, one connected record</CardTitle>
-                  <CardDescription className="text-base leading-7">
-                    An appointment should not become a disconnected client note,
-                    a separate payment, and a report that needs to be reconciled
-                    by hand.
-                  </CardDescription>
-                </div>
-              </CardHeader>
-            </Card>
+            <ProductWorkflowPreview />
           </Reveal>
-        </section>
-
-        <section className="mt-20 border-t pt-14" aria-labelledby="daily-path">
+          </section>
+        </Container>
+      </div>
+      <Container className="pb-16 sm:pb-24">
+        <section className="border-t pt-14" aria-labelledby="daily-path">
           <Reveal>
             <div className="max-w-2xl space-y-3">
               <h2 id="daily-path" className="text-3xl font-semibold tracking-tight sm:text-4xl">
