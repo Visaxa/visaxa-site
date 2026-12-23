@@ -1,0 +1,186 @@
+---
+title: "Salon Software Migration: What Happens to Your Client Data When You Switch?"
+subtitle: "A current documentation review shows why a client-list export is only one part of a salon software move—and why the evidence differs by vendor and data type."
+description: "A source-checked comparison of client data, appointments, balances and saved-card portability when switching Fresha, Vagaro, GlossGenius, Boulevard or Square."
+seoTitle: "Salon Software Migration: What Client Data Moves?"
+seoDescription: "Compare documented client data, appointment, balance and saved-card portability when switching Fresha, Vagaro, GlossGenius, Boulevard or Square."
+date: "2026-12-23"
+tags: ["Salon Software", "CRM Migration", "Data Portability", "Vendor Evaluation"]
+draft: false
+---
+
+Published by Visaxa. VisaxaCRM, a salon software product, is currently in development and is not yet available as a commercial service. This article makes no claim about it.
+
+I started with a familiar migration question: can I export my client list?
+
+That sounded like the practical version of “can I leave?” If the names, phone numbers and email addresses came out, I thought the hard part was solved.
+
+Then I wrote down what the salon would still need on the first morning in the new system: tomorrow's appointments, the professional assigned to each visit, deposits already paid, package and gift-card balances, client notes, consent records and enough history to answer a dispute.
+
+The client list was important. It was not the business.
+
+<KeyTakeaway>
+Before switching salon software, separate five questions: what exists in the old account, what the vendor documents as exportable, what the files actually contain, what the new system documents as importable, and which relationships survive the move. A documented export route is useful evidence. It is not proof of a complete migration.
+</KeyTakeaway>
+
+This article is a dated review of public documentation for Fresha, Vagaro, GlossGenius, Boulevard and Square. It does not rank the products. It also does not replace the earlier investigation into [which business records and relationships must survive a software switch](/blog/before-you-switch-salon-software-client-data).
+
+## The labels describe the evidence, not the product
+
+I needed a way to distinguish “the vendor documents this” from “someone says support can do it.” Without that distinction, every line in a comparison looked equally certain.
+
+- **V — Verified:** current official documentation supports the statement.
+- **PV — Partially verified:** the evidence is incomplete, indirect or secondary.
+- **D — Disputed:** current sources conflict.
+- **UNKNOWN:** the reviewed sources do not document an answer. It does not mean the capability is absent.
+
+The access date for this review is **December 23, 2026** unless a source note says otherwise. Vendor documentation can change. A salon should repeat the checks against its own plan, permissions and region before giving notice or paying a migration deposit.
+
+## Fresha: the official documentation covers more than a client CSV
+
+The current Fresha Help Center changed the first version of this comparison. It contains an official export article that earlier research had missed.
+
+- **Client list — V.** Fresha documents client-list export in Excel or CSV from desktop and mobile. A permission controls who can download client data.
+- **Appointments — V for the documented list export.** The same official article says appointments can be filtered by client or date range and exported in PDF, CSV or Excel. The page does not publish a sample proving every field or relationship that appears in those files.
+- **Saved card details — V: not exportable or transferable.** Fresha states this explicitly in the client-export FAQ.
+- **Reports — V.** Fresha documents individual report export in PDF, CSV and XLSX. Reports must be exported one at a time.
+- **Notes, forms, photos, attachments and prepaid balances — UNKNOWN as a complete portable set.** The reviewed official pages do not establish one export that preserves all of these categories and their relationships.
+
+That left a narrower conclusion than either “Fresha exports everything” or “Fresha exports nothing.” Several useful routes are documented. The completeness and structure of the delivered files still require inspection.
+
+Official sources: [Fresha client-list export](https://www.fresha.com/help-center/knowledge-base/clients/58-export-your-client-list) and [Fresha report export](https://www.fresha.com/help-center/knowledge-base/reports/191-export-reports).
+
+## Vagaro: outbound client data is documented; appointment evidence conflicts
+
+Vagaro's official client-export article is comparatively specific.
+
+- **Client list — V.** The business owner can export the customer list to Excel or PDF. The official article warns that employee filtering excludes customers with no service provider assigned and customers whose provider is not selected.
+- **Future appointments — D.** Two third-party migration guides supplied for this review describe different self-service routes. No current official outbound appointment-export instruction was located in the reviewed source set.
+- **Forms and files — PV.** A third-party migration guide describes exporting form responses and client files, but this needs direct confirmation in the account and ideally an official source.
+- **Saved card details — UNKNOWN.** No verified owner-export route was established in this review.
+- **Inbound migration assistance — V.** Vagaro documents a Premium Import service. Its current help page says the first Premium Import is free, later Premium Imports incur a fee, customer imports remain free, and the work generally takes three to five business days.
+
+The inbound page also adds a cutover warning: after the import process begins, incremental changes from the old software are not imported. That does not prove what Vagaro exports when a business leaves; it describes the opposite direction.
+
+Official sources: [Vagaro customer export](https://support.vagaro.com/hc/en-us/articles/360006371094-Export-Your-Customer-List) and [Vagaro inbound migration](https://support.vagaro.com/hc/en-us/articles/360001378394-Import-Your-Business-from-Another-Software).
+
+## GlossGenius: authority and cancellation are clearer than export scope
+
+GlossGenius's current Terms answer who can direct a transfer, but not every field the transfer contains.
+
+- **Transfer authority — V.** The Terms give the Account Owner sole authority to request and direct transfer or export of account data.
+- **Client details and appointment history — PV.** The reviewed export descriptions come from third-party migration guides rather than a current official outbound schema.
+- **Gift cards — PV.** A third-party guide describes gift-card data in a spreadsheet; no current official field list was independently verified.
+- **Saved cards — UNKNOWN.** No verified owner-facing card-export route was established.
+- **Account cancellation — V.** The Terms say use of the service ends when GlossGenius terminates the account, the owner deletes it, or the subscription is cancelled. GlossGenius may retain account data where legally required or in ordinary retention and backup systems, but that is not a documented owner-access window.
+- **Owner-requested deletion — V, limited.** The Terms say GlossGenius will process deletion of account data, subject to data it may retain for legal obligations, disputes and enforcement. The reviewed Terms do not promise that deletion can be reversed.
+- **Business Number — V.** A number provisioned by GlossGenius is not owned by the business and may be released or reassigned after 30 days following account termination or cancellation of the two-way-texting service.
+
+An official GlossGenius inbound-transfer page exists, but an inbound service does not prove an equivalent outbound package. Its body was rechecked on December 23 and describes inbound transfer assistance; it is not used as proof of outbound scope.
+
+Official sources: [GlossGenius Terms](https://glossgenius.com/legal/terms) and [GlossGenius data transfer request](https://support.glossgenius.com/en/articles/184-how-to-request-a-data-transfer).
+
+## Boulevard: a small client CSV and a larger Enterprise route are different products
+
+At first, the word “API” looked like an answer to every export question. The plan restriction made it a more conditional answer.
+
+- **Basic client CSV — V.** Boulevard documents a CSV containing first name, last name, mobile number and email.
+- **Appointment history and richer operational data — UNKNOWN for a standard owner export.** The reviewed owner-facing CSV page does not document those fields.
+- **Enterprise APIs — V.** Boulevard documents Admin and Client APIs and says API/custom-app access is limited to Enterprise customers. That can support broader integrations, but it is not the same as a self-service migration file.
+- **Post-termination access — V, conditional.** Boulevard's Data Privacy Addendum states that, if amounts owed are paid and the Order does not say otherwise, data remains available for up to 30 days after termination through the platform or export services, at Boulevard's discretion.
+
+The distinction mattered: “technically reachable through an Enterprise integration” did not answer whether a particular salon could download a migration-ready file on its current plan.
+
+Official sources: [Boulevard Clients and Audiences](https://support.boulevard.io/en/articles/9077071-clients-audiences), [Boulevard API overview](https://developers.joinblvd.com/getting-started/introduction?resourceId=guides) and [Boulevard Data Privacy Addendum](https://www.joinblvd.com/legal/data-privacy-addendum).
+
+## Square: customers and card transfer are documented separately
+
+Square made the export/import distinction especially visible.
+
+- **Customer directory — V.** Square documents CSV export from Customer Directory.
+- **Cards on file — V for a controlled processor transfer.** Square documents owner-requested transfer to another PCI DSS Level 1 payment processor. It is not a normal spreadsheet download. Square says the process can take up to two weeks on average.
+- **Future appointments outbound — UNKNOWN/PV.** No current official appointments-list export was verified in this review. Stale community material describes calendar viewing rather than a list export.
+- **Appointment import/onboarding — PV.** Separate community material describes manual entry rather than import. That is an inbound claim and is not evidence about what Square exports.
+- **Notes, files and full appointment relationships — UNKNOWN.** The customer CSV route does not, by itself, establish those categories.
+
+Official sources: [Square customer directory guidance](https://squareup.com/help/us/en/article/5498-manage-your-customer-directory-online) and [Square card-on-file transfer](https://squareup.com/help/us/en/article/7871-export-card-on-file-to-third-party-payment-processors).
+
+## The comparison became five different questions
+
+The vendor pages did not produce one clean “portable / not portable” verdict. They produced five separate checks for every important record type.
+
+1. **Does the data exist in the account?** A screen can show information that never appears in an export.
+2. **Is an export route documented for this plan and role?** Owner permissions, Enterprise access or support involvement may matter.
+3. **What is inside the delivered file?** A format name does not reveal fields, date range, identifiers or missing attachments.
+4. **Can the destination import it?** An outbound CSV can still be unusable for the new system.
+5. **Will relationships survive?** Clients, appointments, staff, services, deposits and balances can arrive as separate rows without reconnecting correctly.
+
+That is why the practical test remains [whether the exit route is usable before the contract is signed](/blog/can-you-really-leave-your-salon-software), not whether an export button exists.
+
+## I would request samples before giving notice
+
+For every category that matters to the salon, I would ask the current vendor for the exact outbound route and ask the destination vendor for the exact inbound route.
+
+The most useful evidence would be:
+
+- a sample file with real headers but no client information;
+- the role and plan required to create it;
+- the available date range and filters;
+- a list of included and excluded fields;
+- whether attachments are separate files or inaccessible;
+- whether stable IDs connect clients, appointments, staff, services and payments;
+- whether future appointments, deposits, credits, gift cards, packages and memberships can be reconstructed;
+- the time required and whether the account must remain active;
+- the destination's import schema and exception report.
+
+<ResearchQuestion>
+For my exact plan and region, can you provide a redacted sample of every export file I would receive when leaving, the fields and relationships each file contains, the records excluded, and the destination import schema that will accept them?
+</ResearchQuestion>
+
+Verbal reassurance would not be enough. I would save the answer, the sample, the date and the plan name with the migration record.
+
+## Cutover and rollback need one calendar of record
+
+The export files were only the starting state. Bookings, cancellations, payments and notes could keep changing while the move was under way.
+
+For a planned cutover, I would declare a freeze time, record which calendar is authoritative, log every permitted change and reconcile the destination before opening normal booking there.
+
+If the new system failed the agreed checks, rollback would not mean immediately reopening the old calendar while unreconciled changes still existed elsewhere. The safer order would be:
+
+1. stop new bookings and changes temporarily in both systems;
+2. preserve the cutover log and freeze both calendars;
+3. reconcile every client, appointment, payment, deposit, note and prepaid obligation created or changed in the new system;
+4. resolve duplicates and confirm where every obligation now sits;
+5. only then resume bookings in the old system as the single calendar of record.
+
+That sequence does not make rollback effortless. It prevents the rollback itself from creating two competing versions of the business.
+
+## An accepted import is not a reconciled salon
+
+Even a documented export and documented import can disagree about names, formats and relationships. The destination may accept a file while ignoring columns, matching the wrong client or separating a deposit from the appointment it secured.
+
+The next control is therefore not “did the upload finish?” It is [how to prove that the imported records, identities, relationships and money agree with the source](/blog/salon-data-imported-how-to-check-nothing-was-lost).
+
+Only after that reconciliation—and after the rollback window and archive obligations are satisfied—does the final question become [whether it is safe to shut down the old salon software](/blog/when-is-it-safe-to-shut-down-old-salon-software).
+
+## Sources and limitations
+
+This review relies primarily on current official help centers, developer documentation and contract terms. Several outbound claims supplied in the source manuscript rely on third-party migration guides and remain PV or D. Those claims require publication-day revalidation and should be removed if their underlying pages cannot be reopened and archived.
+
+No account-level export was performed. No sample file was inspected. No migration was observed. The article therefore reports documented routes and evidence gaps, not the completeness of any salon's actual export.
+
+The official Fresha pricing page returned a non-US regional price during this review. No US marketplace-fee amount is asserted here because that fee is not necessary to answer the data-portability question and requires explicit US-region verification.
+
+Official sources reviewed:
+
+- [Fresha — Export your client list](https://www.fresha.com/help-center/knowledge-base/clients/58-export-your-client-list)
+- [Fresha — Export reports](https://www.fresha.com/help-center/knowledge-base/reports/191-export-reports)
+- [Vagaro — Export your customer list](https://support.vagaro.com/hc/en-us/articles/360006371094-Export-Your-Customer-List)
+- [Vagaro — Import your business from another software](https://support.vagaro.com/hc/en-us/articles/360001378394-Import-Your-Business-from-Another-Software)
+- [GlossGenius — Terms](https://glossgenius.com/legal/terms)
+- [GlossGenius — Request a data transfer](https://support.glossgenius.com/en/articles/184-how-to-request-a-data-transfer)
+- [Boulevard — Clients and Audiences](https://support.boulevard.io/en/articles/9077071-clients-audiences)
+- [Boulevard — Developer platform](https://developers.joinblvd.com/getting-started/introduction?resourceId=guides)
+- [Boulevard — Data Privacy Addendum](https://www.joinblvd.com/legal/data-privacy-addendum)
+- [Square — Manage Customer Directory](https://squareup.com/help/us/en/article/5498-manage-your-customer-directory-online)
+- [Square — Export cards on file](https://squareup.com/help/us/en/article/7871-export-card-on-file-to-third-party-payment-processors)
