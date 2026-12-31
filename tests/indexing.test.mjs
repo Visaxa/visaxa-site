@@ -63,10 +63,11 @@ test("draft and cosmetic illustration changes do not trigger IndexNow", async ()
   assert.deepEqual(urls, [])
 })
 
-test("current repository exposes exactly 34 published indexable URLs", async () => {
+test("current repository exposes exactly 35 published indexable URLs", async () => {
   const urls = await allPublishedUrls()
-  assert.equal(urls.length, 34)
-  assert.equal(new Set(urls).size, 34)
+  assert.equal(urls.length, 35)
+  assert.equal(new Set(urls).size, 35)
+  assert.ok(urls.includes("https://www.visaxa.app/blog/does-your-salon-need-crm-booking-pos-or-stack"))
   assert.ok(
     urls.includes(
       "https://www.visaxa.app/blog/salon-software-migration-client-data",
